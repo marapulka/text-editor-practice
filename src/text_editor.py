@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import sys
 import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
@@ -317,10 +318,13 @@ class TextPadApp:
             title="Открыть файл",
             filetypes=FILE_TYPES,
         )
-        if not filename:
-            return
+        if filename:
+            self.open_path(filename)
+
+    def open_path(self, path: str | Path) -> None:
+        """Открыть конкретный файл без диалога выбора."""
         try:
-            self.document.load(filename)
+            self.document.load(path)
         except DocumentError as exc:
             messagebox.showerror(APP_NAME, str(exc), parent=self.root)
             return
@@ -447,8 +451,11 @@ class TextPadApp:
         self.root.mainloop()
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    args = sys.argv[1:] if argv is None else argv
     app = TextPadApp()
+    if args:
+        app.open_path(args[0])
     app.run()
 
 

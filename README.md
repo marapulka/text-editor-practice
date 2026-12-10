@@ -47,6 +47,7 @@
 git clone https://github.com/marapulka/text-editor-practice.git
 cd text-editor-practice
 python src\text_editor.py
+python src\text_editor.py examples\sample.txt
 ```
 
 Или на Windows:
