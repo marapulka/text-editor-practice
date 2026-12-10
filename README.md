@@ -114,6 +114,7 @@ git push -u origin main
 | Отправка на GitHub и клонирование | `docs/screenshots/12-push-clone.png` |
 | Результаты автотестов | `docs/screenshots/13-tests.png` |
 | Публичный репозиторий на GitHub | `docs/screenshots/14-github.png` |
+| Окно редактора TextPad | `docs/screenshots/15-app.png` |
 
 ## Автор
 
