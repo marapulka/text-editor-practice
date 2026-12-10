@@ -140,6 +140,9 @@ class TextPadApp:
         file_menu.add_command(
             label="Сохранить как…", accelerator="Ctrl+Shift+S", command=self.save_as
         )
+        file_menu.add_command(
+            label="Экспорт в HTML…", accelerator="Ctrl+E", command=self.export_html
+        )
         file_menu.add_separator()
         file_menu.add_command(label="Выход", accelerator="Ctrl+Q", command=self.on_close)
         menubar.add_cascade(label="Файл", menu=file_menu)
@@ -221,6 +224,7 @@ class TextPadApp:
             "<Control-o>": self.open_file,
             "<Control-s>": self.save_file,
             "<Control-Shift-S>": self.save_as,
+            "<Control-e>": self.export_html,
             "<Control-f>": self.show_find_dialog,
             "<Control-h>": self.show_replace_dialog,
             "<Control-q>": self.on_close,
@@ -354,6 +358,27 @@ class TextPadApp:
             return False
         self._refresh_all()
         return True
+
+    def export_html(self) -> None:
+        self._sync_document()
+        filename = filedialog.asksaveasfilename(
+            parent=self.root,
+            title="Экспорт в HTML",
+            defaultextension=".html",
+            filetypes=[("HTML-файлы", "*.html"), ("Все файлы", "*.*")],
+        )
+        if not filename:
+            return
+        try:
+            target = self.document.export_html(filename)
+        except DocumentError as exc:
+            messagebox.showerror(APP_NAME, str(exc), parent=self.root)
+            return
+        messagebox.showinfo(
+            APP_NAME,
+            f"Документ экспортирован:\n{target}",
+            parent=self.root,
+        )
 
     def on_close(self) -> None:
         if self._confirm_save():
