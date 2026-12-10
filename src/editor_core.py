@@ -132,3 +132,46 @@ class Document:
         if count:
             self.modified = True
         return count
+
+    def export_html(
+        self,
+        path: str | Path,
+        title: str | None = None,
+        encoding: str = "utf-8",
+    ) -> Path:
+        """Экспортировать текст в автономный HTML-файл."""
+        target = Path(path).expanduser()
+        page_title = html.escape(title or self.display_name)
+        body = html.escape(self.text)
+        page = f"""<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>{page_title}</title>
+<style>
+body {{ margin: 0; padding: 24px; background: #f2f2f2; }}
+pre {{
+    margin: 0;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #d0d0d0;
+    border-radius: 8px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}}
+</style>
+</head>
+<body>
+<pre>{body}</pre>
+</body>
+</html>
+"""
+        try:
+            target.write_text(page, encoding=encoding)
+        except (OSError, UnicodeEncodeError) as exc:
+            raise DocumentError(
+                f"Не удалось экспортировать файл: {target}"
+            ) from exc
+        return target
