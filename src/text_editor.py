@@ -276,7 +276,7 @@ class TextPadApp:
     def _refresh_status(self) -> None:
         self._sync_document()
         line, column = self.text.index("insert").split(".")
-        self.position_var.set(f"Строка {line}, столбец {column}")
+        self.position_var.set(f"Строка {line}, столбец {int(column) + 1}")
         self.stats_var.set(
             f"Символов: {self.document.char_count()} | Слов: {self.document.word_count()}"
         )
